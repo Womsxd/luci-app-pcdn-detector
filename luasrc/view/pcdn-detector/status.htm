@@ -663,8 +663,19 @@
 		statsSig = sig;
 
 		var html = '<div class="pcdn-stats-cards">';
+		// 计数卡片口径：上游 /api/v1/status 的 triggered_ports 按「端口 + 协议 + 地址族 + 设备」的
+		// 告警会话计一次，单位是端口而非告警事件，故显示为「累计触发端口」；旧版二进制没有该字段，
+		// 此时退回原有的累计告警数，标签同步改回「累计告警」，避免用告警数冒充端口数。
+		var hasTriggeredPorts = (s.triggered_ports !== undefined && s.triggered_ports !== null);
+		var hitCount = hasTriggeredPorts ? s.triggered_ports : (s.alerts || 0);
+		var hitLabel = hasTriggeredPorts ? '累计触发端口' : '累计告警';
+		var hitTitle = hasTriggeredPorts
+			? '累计触发端口数：同一端口一轮告警只计一次，解封后再次触发会重新计数'
+			: '累计告警数（当前后端未提供 triggered_ports）';
+
 		html += '<div class="pcdn-stat"><b>' + esc(s.tracked_devices || 0) + '</b><span>跟踪设备</span></div>';
-		html += '<div class="pcdn-stat"><b>' + esc(s.alerts || 0) + '</b><span>累计告警</span></div>';
+		html += '<div class="pcdn-stat" title="' + esc(hitTitle) + '">'
+			+ '<b>' + esc(hitCount) + '</b><span>' + hitLabel + '</span></div>';
 		html += '<div class="pcdn-stat"><b>' + esc(s.active_bans || 0) + '</b><span>当前封禁</span></div>';
 		html += '<div class="pcdn-stat"><b>' + esc(s.full_banned || 0) + '</b><span>全端口封禁</span></div>';
 		html += '<div class="pcdn-stat"><b>' + esc(s.upnp_blocked || 0) + '</b><span>UPnP 拦截</span></div>';
