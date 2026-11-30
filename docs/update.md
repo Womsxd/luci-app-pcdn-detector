@@ -8,8 +8,8 @@
 | --- | --- | --- |
 | 更新源 | `GitHub` | `https://github.com/<repo>/releases/latest/download` |
 | 更新源 | `CNB` | `https://cnb.cool/<repo>/-/releases/latest/download` |
+| 版本 | `C`（默认） | 默认仓库 `pcdn-detector-c`，Release 资源名与 Go 版本一致 |
 | 版本 | `Go` | 默认仓库 `pcdn-detector` |
-| 版本 | `C` | 默认仓库 `pcdn-detector-c`，Release 资源名与 Go 版本一致 |
 
 Release 资源名与上游 Makefile 产物一致：
 

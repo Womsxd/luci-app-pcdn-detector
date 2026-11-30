@@ -1280,7 +1280,7 @@ local function update_source()
 end
 
 local function build_variant()
-	return uci_get("build_variant", "go") == "c" and "c" or "go"
+	return uci_get("build_variant", "c") == "c" and "c" or "go"
 end
 
 -- C 版本仓库名：末段追加 -c（已带 -c 时不重复）
